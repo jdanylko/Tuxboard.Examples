@@ -207,6 +207,7 @@ public class IndexModel : PageModel
     {
         var layoutTypes = await _service.GetLayoutTypesAsync();
         var layoutType = layoutTypes.FirstOrDefault(e => e.LayoutTypeId == request.Id);
+        if (layoutType == null) return new NotFoundResult();
 
         return ViewComponent("advancedlayoutrow", new LayoutRow
         {

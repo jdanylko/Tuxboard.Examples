@@ -19,6 +19,6 @@ public class IndexModel(
 
     public async Task OnGet()
     {
-        Dashboard = await service.GetDashboardAsync(_config);
+        Dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
     }
 }

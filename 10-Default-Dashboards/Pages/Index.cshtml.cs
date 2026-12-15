@@ -37,7 +37,7 @@ public class IndexModel(
         if (id != Guid.Empty)
         {
             Dashboard = await service.DashboardExistsForAsync(id)
-                ? await service.GetDashboardForAsync(_config, id)
+                ? (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."))
                 : await GetDashboardByRole(id);
         }
     }
@@ -48,12 +48,12 @@ public class IndexModel(
 
         // If we can't find the user, load the default dashboard.
         if (user == null) 
-            return await service.GetDashboardAsync(_config);
+            return (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
 
         var template = await roleDashboardService.GetDashboardTemplateByRoleAsync(user);
         await service.CreateDashboardFromAsync(template, id);
 
-        return await service.GetDashboardForAsync(_config, id);
+        return (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
     }
 
     private Guid GetIdentity()
@@ -83,7 +83,7 @@ public class IndexModel(
     {
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }
@@ -92,7 +92,7 @@ public class IndexModel(
     {
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         // Use this as a way to identify a widget placement IN A DASHBOARD.
         var placement = dashboard.GetCurrentTab().GetWidgetPlacements()
@@ -122,7 +122,7 @@ public class IndexModel(
     {
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
         var layouts = dashboard.GetCurrentTab().GetLayouts().FirstOrDefault();
         var currentLayout = layouts?.LayoutRows.FirstOrDefault();
 
@@ -136,7 +136,7 @@ public class IndexModel(
     {
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         // Since we only have a single layout for this example, we can grab the first one.
         var tab = dashboard.GetCurrentTab();
@@ -150,7 +150,7 @@ public class IndexModel(
         }
 
         // Refresh
-        dashboard = await service.GetDashboardForAsync(_config, id);
+        dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }
@@ -163,7 +163,7 @@ public class IndexModel(
 
         var layoutRows = new List<LayoutRow>();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
         var layouts = dashboard.GetCurrentTab().GetLayouts().FirstOrDefault();
         if (layouts != null)
         {
@@ -183,6 +183,7 @@ public class IndexModel(
     {
         var layoutTypes = await service.GetLayoutTypesAsync();
         var layoutType = layoutTypes.FirstOrDefault(e => e.LayoutTypeId == request.Id);
+        if (layoutType == null) return new NotFoundResult();
 
         return ViewComponent("advancedlayoutrow", new LayoutRow
         {
@@ -210,7 +211,7 @@ public class IndexModel(
 
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }
@@ -240,9 +241,11 @@ public class IndexModel(
     {
         var id = GetIdentity();
 
-        var dashboard = await service.GetDashboardForAsync(_config, id);
+        var dashboard = (await service.GetDashboardForAsync(_config, id) ?? throw new InvalidOperationException("Dashboard not found."));
 
         var baseWidget = await service.GetWidgetAsync(request.WidgetId);
+
+        if (baseWidget == null) return new NotFoundResult();
 
         var layoutRow = dashboard.GetFirstLayoutRow();
         if (layoutRow != null)
