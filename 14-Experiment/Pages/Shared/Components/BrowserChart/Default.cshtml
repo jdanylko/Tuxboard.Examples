@@ -1,0 +1,15 @@
+@model BrowserChartModel
+
+<figure class="pie-chart m-0">
+    <figcaption class="visually-hidden">Share of users by browser</figcaption>
+    <ul class="pie-chart-list">
+        @foreach (var slice in Model.Slices)
+        {
+            <li style="--from:@slice.From;--to:@slice.To;--c:@slice.Color">
+                <span class="pie-chart-swatch"></span>
+                <span>@slice.Name</span>
+                <data class="ms-auto" value="@slice.Percentage">@(slice.Percentage)%</data>
+            </li>
+        }
+    </ul>
+</figure>

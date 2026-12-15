@@ -29,6 +29,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "12-Creating-Widgets", "12-C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "13-Async-Widgets", "13-Async-Widgets\13-Async-Widgets.csproj", "{7E77F944-C826-4F0F-AEBE-EE0611696F6B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "14-Experiment", "14-Experiment\14-Experiment.csproj", "{C222A637-CAD1-4562-8997-7750A5D8D3CC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -195,6 +197,18 @@ Global
 		{7E77F944-C826-4F0F-AEBE-EE0611696F6B}.Release|x64.Build.0 = Release|Any CPU
 		{7E77F944-C826-4F0F-AEBE-EE0611696F6B}.Release|x86.ActiveCfg = Release|Any CPU
 		{7E77F944-C826-4F0F-AEBE-EE0611696F6B}.Release|x86.Build.0 = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|x64.Build.0 = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Debug|x86.Build.0 = Debug|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|x64.ActiveCfg = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|x64.Build.0 = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|x86.ActiveCfg = Release|Any CPU
+		{C222A637-CAD1-4562-8997-7750A5D8D3CC}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
