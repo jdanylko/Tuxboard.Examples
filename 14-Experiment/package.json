@@ -1,0 +1,16 @@
+{
+  "name": "experiment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p wwwroot --noEmit && node build.mjs"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "@types/bootstrap": "^5.2.10",
+    "bootstrap": "^5.3.3",
+    "esbuild": "^0.25.0",
+    "sass": "^1.62.1",
+    "typescript": "^5.4.5"
+  }
+}

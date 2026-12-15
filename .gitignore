@@ -459,3 +459,10 @@ FodyWeavers.xsd
 /13-Async-Widgets/Properties/launchSettings.json
 /13-Async-Widgets/*.env
 
+
+/14-Experiment/wwwroot/js/**/*
+/14-Experiment/wwwroot/css/**/*
+/14-Experiment/wwwroot/lib/**/*
+/14-Experiment/wwwroot/src/**/*.js
+/14-Experiment/Properties/launchSettings.json
+/14-Experiment/*.env

@@ -1,0 +1,63 @@
+/*
+ * HTML/CSS-only pie chart. Each list item is one slice: --from/--to are the
+ * slice's start and end in percent and --c is its colour. The slice itself is
+ * the item's ::before, so hovering a slice or its legend entry is the same thing.
+ * Set --hole above 0% for a donut.
+ */
+.pie-chart-list {
+    --size: 7rem;
+    --hole: 0%;
+    position: relative;
+    min-height: var(--size);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .85rem;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+        margin-left: calc(var(--size) + 1rem);
+        padding: .1rem 0;
+
+        &::before {
+            --f: calc(var(--from) * 3.6deg);
+            --t: calc(var(--to) * 3.6deg);
+            --s: calc((var(--t) - var(--f)) / 4);
+            content: "";
+            position: absolute;
+            top: calc(50% - var(--size) / 2);
+            left: 0;
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: conic-gradient(var(--c) calc(var(--f) + .6deg) calc(var(--t) - .6deg), transparent 0);
+            mask: radial-gradient(closest-side, transparent var(--hole), #000 calc(var(--hole) + 1px));
+            /* Limit hit-testing to this slice's wedge so hover doesn't hit every slice */
+            clip-path: polygon(50% 50%,
+                calc(50% + 71% * sin(var(--f) + var(--s) * 0)) calc(50% - 71% * cos(var(--f) + var(--s) * 0)),
+                calc(50% + 71% * sin(var(--f) + var(--s) * 1)) calc(50% - 71% * cos(var(--f) + var(--s) * 1)),
+                calc(50% + 71% * sin(var(--f) + var(--s) * 2)) calc(50% - 71% * cos(var(--f) + var(--s) * 2)),
+                calc(50% + 71% * sin(var(--f) + var(--s) * 3)) calc(50% - 71% * cos(var(--f) + var(--s) * 3)),
+                calc(50% + 71% * sin(var(--f) + var(--s) * 4)) calc(50% - 71% * cos(var(--f) + var(--s) * 4)));
+            transition: opacity .15s;
+        }
+
+        &:hover {
+            font-weight: bold;
+        }
+    }
+
+    &:has(li:hover) li:not(:hover)::before {
+        opacity: .4;
+    }
+}
+
+.pie-chart-swatch {
+    flex: none;
+    width: .75rem;
+    height: .75rem;
+    border-radius: 2px;
+    background: var(--c);
+}
