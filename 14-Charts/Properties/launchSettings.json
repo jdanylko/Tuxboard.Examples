@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "14-Experiment": {
+    "14-Charts": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {

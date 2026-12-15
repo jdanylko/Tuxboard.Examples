@@ -21,14 +21,14 @@ builder.Services.Configure<TuxboardConfig>(builder.Configuration.GetSection(name
 builder.Services.AddDbContext<TuxDbContext<Guid>>(options =>
 {
     options.UseSqlServer(appConfig.ConnectionString,
-        x => x.MigrationsAssembly("14-Experiment"));
+        x => x.MigrationsAssembly("14-Charts"));
 });
 
 // Inherited...the NEW Tuxboard DbContext
 builder.Services.AddDbContext<TuxboardRoleDbContext>(options =>
 {
     options.UseSqlServer(appConfig.ConnectionString,
-        x => x.MigrationsAssembly("14-Experiment"));
+        x => x.MigrationsAssembly("14-Charts"));
 });
 
 // Attach Identity to the new Tuxboard Context

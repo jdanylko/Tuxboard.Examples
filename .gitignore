@@ -460,9 +460,9 @@ FodyWeavers.xsd
 /13-Async-Widgets/*.env
 
 
-/14-Experiment/wwwroot/js/**/*
-/14-Experiment/wwwroot/css/**/*
-/14-Experiment/wwwroot/lib/**/*
-/14-Experiment/wwwroot/src/**/*.js
-/14-Experiment/Properties/launchSettings.json
-/14-Experiment/*.env
+/14-Charts/wwwroot/js/**/*
+/14-Charts/wwwroot/css/**/*
+/14-Charts/wwwroot/lib/**/*
+/14-Charts/wwwroot/src/**/*.js
+/14-Charts/Properties/launchSettings.json
+/14-Charts/*.env

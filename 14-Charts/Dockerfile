@@ -23,4 +23,4 @@ RUN dotnet publish -c Release -o out
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /App
 COPY --from=build-env /App/out .
-ENTRYPOINT ["dotnet", "14-Experiment.dll"]
+ENTRYPOINT ["dotnet", "14-Charts.dll"]
