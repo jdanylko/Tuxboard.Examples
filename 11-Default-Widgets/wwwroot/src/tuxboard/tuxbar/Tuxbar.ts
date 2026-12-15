@@ -5,7 +5,7 @@ import { RefreshButton } from "./RefreshButton";
 import { TuxbarMessage } from "./TuxbarMessage";
 import { TuxbarSpinner } from "./TuxbarSpinner";
 
-import { SimpleLayoutButton } from "./simpleLayoutButton";
+import { SimpleLayoutButton } from "./SimpleLayoutButton";
 import { AdvancedLayoutButton } from "./AdvancedLayoutButton";
 import { AddWidgetButton } from "./AddWidgetButton";
 

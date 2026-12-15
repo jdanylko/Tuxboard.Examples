@@ -1,4 +1,4 @@
-﻿import { TuxMessageType } from "./TuxMessageType";
+﻿import { TuxMessageType } from "./tuxMessageType";
 
 export class TuxViewMessage {
     constructor(
