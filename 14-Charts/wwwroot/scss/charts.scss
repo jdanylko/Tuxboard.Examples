@@ -61,3 +61,9 @@
     border-radius: 2px;
     background: var(--c);
 }
+
+/* Chart.js widgets: the canvas fills this box, so give it a height. */
+.chart-canvas {
+  position: relative;
+  height: 220px;
+}
