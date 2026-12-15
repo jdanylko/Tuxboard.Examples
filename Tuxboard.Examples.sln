@@ -29,7 +29,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "12-Creating-Widgets", "12-C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "13-Async-Widgets", "13-Async-Widgets\13-Async-Widgets.csproj", "{7E77F944-C826-4F0F-AEBE-EE0611696F6B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "14-Experiment", "14-Experiment\14-Experiment.csproj", "{C222A637-CAD1-4562-8997-7750A5D8D3CC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "14-Charts", "14-Charts\14-Charts.csproj", "{C222A637-CAD1-4562-8997-7750A5D8D3CC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
