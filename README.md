@@ -35,6 +35,24 @@ npm ci
 npm run build
 ```
 
+## Creating the database
+
+Examples that use Identity (09 and later) store their data in SQL Server, and the app does not create or migrate the database when it starts. Until you apply the migrations, registering or signing in fails with "Cannot open database". The default connection string points at LocalDB (`(localdb)\MSSQLLocalDB`).
+
+From the example's folder, run:
+
+```
+dotnet ef database update
+```
+
+Examples 10 and later have two DbContexts, so `dotnet ef` asks you to pick one. Use the role-aware one, which includes Identity:
+
+```
+dotnet ef database update --context TuxboardRoleDbContext
+```
+
+If `dotnet ef` is not installed, run `dotnet tool install --global dotnet-ef` first.
+
 ## Running Examples in Docker containers
 
 Each example has a Dockerfile that can be used to build a Docker image that can be used to run the examples in a Docker container.
