@@ -32,14 +32,14 @@ Here is how to run these examples, using the Simple Dashboard as an example.
 
 
 1. Set an environment variable TUXBOARDCONFIG__CONNECTIONSTRING. On Linux/Mac terminals, this would be like this, replacing the IP address, database name, username and password of your SQL Server database: `export TUXBOARDCONFIG__CONNECTIONSTRING='Data Source=IP_ADDRESS;Initial Catalog=DATABASE_NAME;Integrated Security=false;MultipleActiveResultSets=True;TrustServerCertificate=True;User Id=USERNAME;Password=PASSWORD'`
-2. Go into the 01-SampleDashboard folder and create a new file called development.env containing the following:
+2. Go into the 01-SimpleDashboard folder and create a new file called development.env containing the following:
 ```
-TUXBOARDCONFIG__CONNECTIONSTRING=CONNECTION STRING FROM STEP 2
+TUXBOARDCONFIG__CONNECTIONSTRING=CONNECTION STRING FROM STEP 1
 ASPNETCORE_ENVIRONMENT=Development
 ```
 3. Go into the 01-SimpleDashboard folder and run the following command `docker build -t simpledashboard -f Dockerfile .`
-4. Run `dotnet ef migrations add InitialCreate` to initial the database migrations.
+4. Run `dotnet ef migrations add InitialCreate` to create the initial database migrations. (Skip this step for examples that already contain a `Data/Migrations` folder, such as 10, 11 and 13.)
 5. Run `dotnet ef database update` to apply the database migrations to the database.
 6. Run the docker container with the following command `docker run --name dash -d --env-file development.env -p 8080:8080 simpledashboard`
 
-To run a different example, delete the database created in step #3 and run steps #2 - #6 changing the name of the docker container from simpledashboard to another name to match the example.
+To run a different example, delete the database created in step 5, then repeat steps 2 - 6 from that example's folder, changing the image and container names to match the example.
