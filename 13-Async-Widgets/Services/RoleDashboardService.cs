@@ -24,28 +24,20 @@ public class RoleDashboardService : IRoleDashboardService
 
     public async Task<DashboardDefault> GetDashboardTemplateByRoleAsync(TuxboardUser user)
     {
-        DashboardDefault defaultDashboard = null!;
-
         var roleName = await GetRoles(user);
-        if (string.IsNullOrEmpty(roleName))
-        {
-            defaultDashboard = await _context.GetDashboardTemplateForAsync();
-        }
+        var role = string.IsNullOrEmpty(roleName)
+            ? null
+            : await _roleManager.FindByNameAsync(roleName);
+        var roleDashboard = role == null
+            ? null
+            : await _context.RoleDefaultDashboards.FirstOrDefaultAsync(e => e.RoleId == role.Id);
+        var dashboard = roleDashboard == null
+            ? null
+            : await _context.GetDashboardDefaultAsync(roleDashboard.DefaultDashboardId);
 
-        var role = await _roleManager.FindByNameAsync(roleName);
-        if (role == null)
-            return defaultDashboard ?? await _context.GetDashboardTemplateForAsync();
-
-        var roleDashboard = await _context.RoleDefaultDashboards
-            .FirstOrDefaultAsync(e => e.RoleId == role.Id);
-        if (roleDashboard != null)
-        {
-            defaultDashboard =
-                (await _context.GetDashboardDefaultAsync(roleDashboard.DefaultDashboardId))
-                ?? null!;
-        }
-
-        return defaultDashboard ?? await _context.GetDashboardTemplateForAsync();
+        return dashboard
+            ?? await _context.GetDashboardTemplateForAsync()
+            ?? throw new InvalidOperationException("No default dashboard template found.");
     }
 
     private async Task<string> GetRoles(TuxboardUser user)

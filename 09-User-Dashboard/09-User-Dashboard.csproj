@@ -12,7 +12,7 @@
 		<PackageReference Include="Azure.Identity" Version="1.21.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.14" />
 		<PackageReference Include="Microsoft.Identity.Client" Version="4.84.2" />
-		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.14" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14">
@@ -21,5 +21,11 @@
 		</PackageReference>
 		<PackageReference Include="Tuxboard.Core" Version="10.0.14.1" />
 	</ItemGroup>
+
+	<!-- Build the front end (JavaScript, CSS, Bootstrap, Font Awesome) the first time, when the bundle is missing. -->
+	<Target Name="BuildFrontEnd" BeforeTargets="BeforeBuild" Condition="!Exists('$(MSBuildProjectDirectory)/wwwroot/js/dashboard.min.js')">
+		<Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)" />
+		<Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)" />
+	</Target>
 
 </Project>

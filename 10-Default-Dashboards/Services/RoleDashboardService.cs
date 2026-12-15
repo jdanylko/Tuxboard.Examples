@@ -18,28 +18,20 @@ public class RoleDashboardService(
 
     public async Task<DashboardDefault> GetDashboardTemplateByRoleAsync(TuxboardUser user)
     {
-        DashboardDefault defaultDashboard = null!;
-
         var roleName = await GetRoles(user);
-        if (string.IsNullOrEmpty(roleName))
-        {
-            defaultDashboard = await context.GetDashboardTemplateForAsync();
-        }
+        var role = string.IsNullOrEmpty(roleName)
+            ? null
+            : await roleManager.FindByNameAsync(roleName);
+        var roleDashboard = role == null
+            ? null
+            : await context.RoleDefaultDashboards.FirstOrDefaultAsync(e => e.RoleId == role.Id);
+        var dashboard = roleDashboard == null
+            ? null
+            : await context.GetDashboardDefaultAsync(roleDashboard.DefaultDashboardId);
 
-        var role = await roleManager.FindByNameAsync(roleName);
-        if (role == null)
-            return defaultDashboard ?? await context.GetDashboardTemplateForAsync();
-
-        var roleDashboard = await context.RoleDefaultDashboards
-            .FirstOrDefaultAsync(e => e.RoleId == role.Id);
-        if (roleDashboard != null)
-        {
-            defaultDashboard =
-                (await context.GetDashboardDefaultAsync(roleDashboard.DefaultDashboardId))
-                ?? null!;
-        }
-
-        return defaultDashboard ?? await context.GetDashboardTemplateForAsync();
+        return dashboard
+            ?? await context.GetDashboardTemplateForAsync()
+            ?? throw new InvalidOperationException("No default dashboard template found.");
     }
 
     private async Task<string> GetRoles(TuxboardUser user)

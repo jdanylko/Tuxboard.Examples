@@ -1,5 +1,5 @@
 ﻿import { defaultColumnSelector } from "../common";
-import { Column } from "./Column";
+import { Column } from "./column";
 
 export class ColumnCollection {
 

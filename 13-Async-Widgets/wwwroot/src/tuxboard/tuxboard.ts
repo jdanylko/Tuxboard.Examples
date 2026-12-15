@@ -18,12 +18,12 @@ import {
     defaultWidgetBodySelector,
     defaultGeneralOverlaySelector
 } from "./common";
-import { PlacementItem } from "./dto/PlacementItem";
+import { PlacementItem } from "./dto/placementItem";
 import { DragWidgetInfo } from "./dto/dragWidgetInfo";
 import { Column } from "./models/Column";
 import { LayoutRow } from "./models/LayoutRow";
 import { Tab } from "./models/tab";
-import { TuxboardService } from "./services/TuxboardService";
+import { TuxboardService } from "./services/tuxboardService";
 import { WidgetCollection } from "./widget/widgetCollection";
 import { WidgetPlacement } from './widget/widgetPlacement';
 

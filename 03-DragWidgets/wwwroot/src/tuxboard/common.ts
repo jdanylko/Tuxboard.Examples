@@ -1,4 +1,4 @@
-﻿import { PlacementItem } from "./dto/PlacementItem";
+﻿import { PlacementItem } from "./dto/placementItem";
 import { DragWidgetInfo } from "./dto/dragWidgetInfo";
 import { Tab } from "./models/tab";
 

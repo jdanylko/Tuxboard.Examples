@@ -10,7 +10,7 @@ import {
     isStaticAttribute,
     showElement
 } from "../common";
-import { WidgetProperties } from "../dto/WidgetProperties";
+import { WidgetProperties } from "../dto/widgetProperties";
 
 
 export class WidgetPlacement {

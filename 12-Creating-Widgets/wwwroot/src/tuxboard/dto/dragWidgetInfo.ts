@@ -1,4 +1,4 @@
-﻿import { PlacementItem } from "./PlacementItem";
+﻿import { PlacementItem } from "./placementItem";
 
 export class DragWidgetInfo {
 

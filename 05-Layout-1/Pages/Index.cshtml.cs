@@ -24,7 +24,7 @@ public class IndexModel(
 
     public async Task OnGet()
     {
-        Dashboard = await service.GetDashboardAsync(_config);
+        Dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
     }
 
     public async Task<IActionResult> OnPostSaveWidgetPosition([FromBody] PlacementParameter model)
@@ -42,7 +42,7 @@ public class IndexModel(
 
     public async Task<IActionResult> OnPostRefresh()
     {
-        var dashboard = await service.GetDashboardAsync(_config);
+        var dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }
@@ -50,11 +50,12 @@ public class IndexModel(
     /* Dialogs */
     public async Task<IActionResult> OnPostSimpleLayoutDialog()
     {
-        var dashboard = await service.GetDashboardAsync(_config);
+        var dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
         var layouts = dashboard.GetCurrentTab().GetLayouts().FirstOrDefault();
         var currentLayout = layouts?.LayoutRows.FirstOrDefault();
 
         var layoutTypes = await service.GetLayoutTypesAsync();
+        if (currentLayout == null) return new NotFoundResult();
         var result = layoutTypes.Select(e => e.ToDto(currentLayout.LayoutTypeId)).ToList();
 
         return ViewComponent("simplelayoutdialog", result);
@@ -62,7 +63,7 @@ public class IndexModel(
 
     public async Task<IActionResult> OnPostSaveSimpleLayoutAsync([FromBody] SimpleLayoutRequest request)
     {
-        var dashboard = await service.GetDashboardAsync(_config);
+        var dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
 
         // Since we only have a single layout for this example, we can grab the first one.
         var tab = dashboard.GetCurrentTab();
@@ -76,7 +77,7 @@ public class IndexModel(
         }
 
         // Refresh
-        dashboard = await service.GetDashboardAsync(_config);
+        dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }

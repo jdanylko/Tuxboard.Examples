@@ -17,12 +17,12 @@ import {
     collapsedToggleSelector,
     defaultWidgetBodySelector
 } from "./common";
-import { PlacementItem } from "./dto/PlacementItem";
+import { PlacementItem } from "./dto/placementItem";
 import { DragWidgetInfo } from "./dto/dragWidgetInfo";
-import { Column } from "./models/Column";
-import { LayoutRow } from "./models/LayoutRow";
+import { Column } from "./models/column";
+import { LayoutRow } from "./models/layoutRow";
 import { Tab } from "./models/tab";
-import { TuxboardService } from "./services/TuxboardService";
+import { TuxboardService } from "./services/tuxboardService";
 import { WidgetCollection } from "./widget/widgetCollection";
 
 export class Tuxboard {

@@ -22,7 +22,7 @@ public class IndexModel(
 
     public async Task OnGet()
     {
-        Dashboard = await service.GetDashboardAsync(_config);
+        Dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
     }
 
     public async Task<IActionResult> OnPostSaveWidgetPosition([FromBody] PlacementParameter model)
@@ -40,7 +40,7 @@ public class IndexModel(
 
     public async Task<IActionResult> OnPostRefresh()
     {
-        var dashboard = await service.GetDashboardAsync(_config);
+        var dashboard = (await service.GetDashboardAsync(_config) ?? throw new InvalidOperationException("Dashboard not found."));
 
         return ViewComponent("tuxboardtemplate", dashboard);
     }

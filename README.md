@@ -7,7 +7,7 @@ I'm continually adding more examples through the articles on my [blog](https://w
 The library is located [here](https://github.com/jdanylko/Tuxboard) and is available through NuGet [here](https://www.nuget.org/packages/Tuxboard.Core).
 
 ## Technology Stack
-- ASP.NET Core 6.0 or higher (using C#)
+- ASP.NET Core 10.0 (.NET 10, using C#)
 - Entity Framework Core
 
 ## Examples
@@ -23,7 +23,17 @@ The repository contains the following examples:
 - **09-User-Dashboard**<br/>Create user-specific dashboards when users log in ([related post](https://www.danylkoweb.com/Blog/creating-user-specific-dashboards-U7))<br/><br/>
 - **10-Default-Dashboards**<br/>Create role-specific dashboards when a user logs in ([related post](https://www.danylkoweb.com/Blog/creating-default-dashboards-using-roles-U8))<br/><br/>
 - **11-Default-Widgets**<br/>Create role-specific widgets ([related post](https://www.danylkoweb.com/Blog/creating-default-widgets-using-roles-UA))<br/><br/>
-- **12-Creating-Widgets**<br/>Create various types of widgets (coming soon)<br/><br/>
+
+## Building the front end
+
+Examples 03 and later use TypeScript and Sass. The built files (`wwwroot/js`, `wwwroot/css` and `wwwroot/lib`) are not committed, so build them before running an example. You need [Node.js](https://nodejs.org/) 20 or later.
+
+From the example's folder, run:
+
+```
+npm ci
+npm run build
+```
 
 ## Running Examples in Docker containers
 
@@ -33,14 +43,14 @@ Here is how to run these examples, using the Simple Dashboard as an example.
 
 
 1. Set an environment variable TUXBOARDCONFIG__CONNECTIONSTRING. On Linux/Mac terminals, this would be like this, replacing the IP address, database name, username and password of your SQL Server database: `export TUXBOARDCONFIG__CONNECTIONSTRING='Data Source=IP_ADDRESS;Initial Catalog=DATABASE_NAME;Integrated Security=false;MultipleActiveResultSets=True;TrustServerCertificate=True;User Id=USERNAME;Password=PASSWORD'`
-2. Go into the 01-SampleDashboard folder and create a new file called development.env containing the following:
+2. Go into the 01-SimpleDashboard folder and create a new file called development.env containing the following:
 ```
-TUXBOARDCONFIG__CONNECTIONSTRING=CONNECTION STRING FROM STEP 2
+TUXBOARDCONFIG__CONNECTIONSTRING=CONNECTION STRING FROM STEP 1
 ASPNETCORE_ENVIRONMENT=Development
 ```
 3. Go into the 01-SimpleDashboard folder and run the following command `docker build -t simpledashboard -f Dockerfile .`
-4. Run `dotnet ef migrations add InitialCreate` to initial the database migrations.
+4. Run `dotnet ef migrations add InitialCreate` to create the initial database migrations. (Skip this step for examples that already contain a `Data/Migrations` folder, such as 10, 11 and 13.)
 5. Run `dotnet ef database update` to apply the database migrations to the database.
 6. Run the docker container with the following command `docker run --name dash -d --env-file development.env -p 8080:8080 simpledashboard`
 
-To run a different example, delete the database created in step #3 and run steps #2 - #6 changing the name of the docker container from simpledashboard to another name to match the example.
+To run a different example, delete the database created in step 5, then repeat steps 2 - 6 from that example's folder, changing the image and container names to match the example.

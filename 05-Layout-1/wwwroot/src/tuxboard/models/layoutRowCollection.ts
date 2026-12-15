@@ -1,5 +1,5 @@
 ﻿import { dataId, defaultLayoutRowSelector } from "../common";
-import { LayoutRow } from "./LayoutRow";
+import { LayoutRow } from "./layoutRow";
 
 export class LayoutRowCollection {
 
