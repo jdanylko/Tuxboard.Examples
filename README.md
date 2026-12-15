@@ -24,6 +24,17 @@ The repository contains the following examples:
 - **10-Default-Dashboards**<br/>Create role-specific dashboards when a user logs in ([related post](https://www.danylkoweb.com/Blog/creating-default-dashboards-using-roles-U8))<br/><br/>
 - **11-Default-Widgets**<br/>Create role-specific widgets ([related post](https://www.danylkoweb.com/Blog/creating-default-widgets-using-roles-UA))<br/><br/>
 
+## Building the front end
+
+Examples 03 and later use TypeScript and Sass. The built files (`wwwroot/js`, `wwwroot/css` and `wwwroot/lib`) are not committed, so build them before running an example. You need [Node.js](https://nodejs.org/) 20 or later.
+
+From the example's folder, run:
+
+```
+npm ci
+npm run build
+```
+
 ## Running Examples in Docker containers
 
 Each example has a Dockerfile that can be used to build a Docker image that can be used to run the examples in a Docker container.
