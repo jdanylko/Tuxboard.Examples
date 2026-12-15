@@ -18,6 +18,7 @@ import {
     defaultWidgetBodySelector,
     defaultGeneralOverlaySelector
 } from "./common";
+import { initCharts } from "./charts";
 import { PlacementItem } from "./dto/placementItem";
 import { DragWidgetInfo } from "./dto/dragWidgetInfo";
 import { Column } from "./models/column";
@@ -110,6 +111,7 @@ export class Tuxboard {
                     const body = widget.getDom().querySelector(defaultWidgetBodySelector);
                     if (body) {
                         body.innerHTML = data;
+                        initCharts(body);
                     }
                 }
             })
