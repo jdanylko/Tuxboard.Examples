@@ -1,7 +1,7 @@
 ﻿import { TuxbarButton } from "./TuxbarButton";
 import { Tuxbar } from "./Tuxbar";
 import { defaultSimpleLayoutDialogSelector } from "../common";
-import { SimpleLayoutDialog } from "../dialog/simpleLayout/simpleLayoutDialog";
+import { SimpleLayoutDialog } from "../dialog/simpleLayout/SimpleLayoutDialog";
 
 export class SimpleLayoutButton extends TuxbarButton {
 
